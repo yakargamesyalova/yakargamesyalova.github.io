@@ -1,13 +1,88 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><title>YakarGamesYalova</title>
+<html lang="tr" data-l="tr"><head><meta charset="utf-8"><title>YakarGamesYalova | Sudoku Radar</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="YakarGamesYalova mobil bulmaca oyunları. Mobile puzzle games.">
-<style>*{box-sizing:border-box}body{margin:0;background:#08123a;color:#fff;font:18px/1.6 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:40px 20px 64px}h1{font-size:38px;line-height:1.1;margin:0 0 28px}h2{font-size:28px;margin:24px 0 4px}img{display:block;width:100%;height:auto;border-radius:14px}a{color:#ffcf52;overflow-wrap:anywhere}footer{margin-top:48px;border-top:2px solid #ffcf52;padding-top:20px}</style></head><body><main>
-<h1>YakarGamesYalova</h1>
-<img src="sudoku-radar.jpg" width="1024" height="500" alt="Sudoku Radar">
-<h2>Sudoku Radar</h2>
-<p>Klasik 9×9 sudoku. Radar bir rakamın girebileceği hücreleri gösterir, ipuçları hamlenin nedenini anlatır. Android için hazırlanıyor.</p>
-<p lang="en">Classic 9×9 sudoku. Radar shows where a number can go, and hints explain the reason for each move. Coming to Android.</p>
-<p><a href="sudoku-radar-gizlilik.html">Gizlilik politikası / Privacy policy</a></p>
-<footer>İletişim / Contact: <a href="mailto:yakargamesyalova@gmail.com">yakargamesyalova@gmail.com</a></footer>
-</main></body></html>
+<meta name="description" content="Sudoku Radar: takıldığında rakamın nereye girebileceğini gösteren sudoku. A sudoku that shows where a number can go.">
+<meta property="og:title" content="Sudoku Radar"><meta property="og:type" content="website"><meta property="og:image" content="https://yakargamesyalova.github.io/sudoku-radar.jpg">
+<meta name="theme-color" content="#050d30"><link rel="icon" href="simge.png">
+<style>
+@font-face{font-family:Exo;font-weight:800;src:url(exo2-ExtraBold.woff2);font-display:swap}
+@font-face{font-family:Exo;font-weight:600;src:url(exo2-SemiBold.woff2);font-display:swap}
+:root{--navy:#050d30;--blue:#1b46c4;--gold:#ffcf52;--soft:#c9d5ff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--navy);color:#fff;font:600 18px/1.6 Exo,system-ui,sans-serif;overflow-x:clip}
+html[data-l=tr] [data-t=en],html[data-l=en] [data-t=tr]{display:none!important}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}h2{font-size:clamp(30px,4.4vw,46px)}p{margin:0;max-width:34em}a{color:var(--gold)}img{display:block;max-width:100%;height:auto}
+.w{width:min(1140px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:9;background:#050d30ee;border-bottom:1px solid #2b448f}
+header .w{display:flex;align-items:center;gap:22px;min-height:66px}
+.b{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;color:#fff;text-decoration:none;margin-right:auto}.b img{width:38px;border-radius:9px}
+nav{display:flex;gap:22px}nav a{color:#fff;text-decoration:none;padding:10px 0}nav a:hover{color:var(--gold)}
+button{font:inherit;cursor:pointer}.lg{min-height:44px;min-width:52px;border:2px solid var(--gold);border-radius:10px;background:none;color:var(--gold);font-weight:800}
+.ph{border:4px solid var(--gold);border-radius:30px;overflow:hidden;box-shadow:0 24px 60px #0009;background:#0a1547}.ph img{width:100%;height:auto}
+.hero{position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;padding-block:34px 70px}
+.art{width:min(560px,100%);margin:0 0 -18px -20px;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 520px at 24% 32%,#1240c8aa,transparent),radial-gradient(600px 600px at 84% 60%,#17338f99,transparent)}
+.hero .w>*{position:relative}h1{position:relative;font-size:clamp(34px,5vw,54px);margin-bottom:16px}.hero p{color:var(--soft);font-size:20px}
+.st{display:inline-block;margin-top:26px;background:linear-gradient(#ffe08a,#f3ac1e);color:#1a1300;font-weight:800;border-radius:12px;padding:13px 22px}
+.duo{position:relative;padding:10px 0 0 90px}.duo .ph:first-child{position:absolute;left:0;top:70px;width:52%;transform:rotate(-7deg)}.duo .ph+.ph{position:relative;width:min(300px,100%)}
+.demo{background:#eef2ff;color:#0f1c4d;padding-block:80px}.demo .w{display:grid;grid-template-columns:1fr min(480px,100%);gap:56px;align-items:center}
+.demo p{margin-top:16px}.k{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin-top:26px;max-width:480px}
+.k button{border:0;border-radius:9px;min-height:50px;background:var(--blue);color:#fff;font-weight:800;font-size:22px;padding:0}.k button[aria-pressed=true]{background:var(--gold);color:#1a1300}.demo :focus-visible{outline-color:#0f1c4d}
+#n{margin-top:16px;font-weight:800;min-height:1.6em}
+#g{display:grid;grid-template-columns:repeat(9,1fr);border:3px solid #0f1c4d;border-radius:10px;overflow:hidden;background:#fff}
+#g i{font:800 clamp(17px,4.6vw,26px)/1 Exo,sans-serif;aspect-ratio:1;display:grid;place-items:center;border:0 solid #b9c6f2;border-width:0 1px 1px 0;transition:background .2s}
+#g i:nth-child(3n):not(:nth-child(9n)){border-right:2px solid #0f1c4d}#g i:nth-child(n+19):nth-child(-n+27),#g i:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #0f1c4d}#g i:nth-child(9n){border-right:0}#g i:nth-child(n+73){border-bottom:0}
+#g .s{background:#ffe08a}#g .y{background:#1f9d5b}
+.f{padding-block:84px;display:grid;gap:84px}.r{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.r:nth-child(even)>:first-child{order:2}
+.r p{color:var(--soft);margin-top:16px}.r .ph{width:min(290px,80%);margin-inline:auto}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.r .tri .ph{width:100%;border-width:3px;border-radius:18px}
+.num{background:var(--blue);padding-block:44px}.num dl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-block:0}.num div{display:flex;flex-direction:column-reverse}dt{font-size:18px}dd{margin:0;font:800 clamp(40px,6vw,64px)/1 Exo,sans-serif;color:var(--gold)}
+.sup{padding-block:80px}.sup p{color:var(--soft);margin:14px 0 22px}.mail{font-weight:800;font-size:clamp(18px,4.6vw,28px);overflow-wrap:anywhere}
+footer{border-top:1px solid #2b448f;padding-block:26px 40px}footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:16px}
+@media(max-width:820px){nav{display:none}.hero .w,.demo .w,.r{grid-template-columns:minmax(0,1fr);gap:36px}.r:nth-child(even)>:first-child{order:0}.art{margin:0 auto -10px}.duo{max-width:400px;margin-inline:auto;padding-left:70px}.num dl{grid-template-columns:1fr 1fr}.f{gap:64px;padding-block:64px}.demo,.sup{padding-block:60px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><a class="b" href="#ust"><img src="simge.png" width="38" height="38" alt="">YakarGamesYalova</a>
+<nav><a href="#dene"><span data-t="tr">Radar'ı dene</span><span data-t="en">Try Radar</span></a><a href="#oyun"><span data-t="tr">Oyun</span><span data-t="en">The game</span></a><a href="#destek"><span data-t="tr">Destek</span><span data-t="en">Support</span></a></nav>
+<button class="lg" id="dil" type="button" aria-label="English">EN</button></div></header>
+<main id="ust">
+<section class="hero"><div class="w"><div><img class="art" src="kapak.jpg" width="1075" height="940" alt="Sudoku Radar">
+<h1><span data-t="tr">Takıldığında yol gösteren sudoku</span><span data-t="en">The sudoku that helps when you're stuck</span></h1>
+<p data-t="tr">Bir rakam seç. Radar o rakamın girebileceği hücreleri yeşil yakar, ipucu da hamlenin nedenini anlatır.</p>
+<p data-t="en">Pick a number. Radar lights up the cells where it can go, and hints explain the reason for each move.</p>
+<span class="st"><span data-t="tr">Android için hazırlanıyor</span><span data-t="en">Coming to Android</span></span></div>
+<div class="duo"><div class="ph"><img data-t="tr" src="tr-light.jpg" width="600" height="1200" alt="Aydınlık tahta teması"><img data-t="en" src="en-light.jpg" width="600" height="1200" alt="Light board theme"></div>
+<div class="ph"><img data-t="tr" src="tr-radar.jpg" width="600" height="1200" alt="Radar açıkken oyun ekranı"><img data-t="en" src="en-radar.jpg" width="600" height="1200" alt="Game screen with Radar on"></div></div></div></section>
+<section class="demo" id="dene"><div class="w"><div><h2><span data-t="tr">Radar'ı burada dene</span><span data-t="en">Try Radar right here</span></h2>
+<p data-t="tr">Bir rakama bas. Yeşil hücreler o rakamın girebileceği yerler. Bir kutuda tek yeşil kaldıysa, cevabı buldun.</p>
+<p data-t="en">Press a number. Green cells are where it can go. If a box has only one green cell, you've found the answer.</p>
+<div class="k" id="k"></div><p id="n" aria-live="polite"></p></div><div id="g" role="img" aria-label="Sudoku"></div></div></section>
+<section class="w f" id="oyun">
+<div class="r"><div><h2><span data-t="tr">İpucu, nedenini de söyler</span><span data-t="en">Hints that tell you why</span></h2><p data-t="tr">Yalnızca rakamı yazıp geçmez. Hangi satıra, sütuna ya da kutuya bakman gerektiğini gösterir. Böylece bir sonrakini kendin bulursun.</p><p data-t="en">A hint doesn't just fill in a number. It shows which row, column or box to look at, so you can find the next one yourself.</p></div>
+<div class="ph"><img data-t="tr" loading="lazy" src="tr-hint.jpg" width="600" height="1200" alt="İpucu ekranı"><img data-t="en" loading="lazy" src="en-hint.jpg" width="600" height="1200" alt="Hint screen"></div></div>
+<div class="r"><div><h2><span data-t="tr">Gözüne göre üç tema</span><span data-t="en">Three themes for your eyes</span></h2><p data-t="tr">Karanlıkta Neon gece, gündüz Aydınlık, gazete sudokusu sevenlere Kitap.</p><p data-t="en">Neon night for the dark, Light for the day, and Paper for fans of newspaper sudoku.</p></div>
+<div class="tri"><div class="ph"><img data-t="tr" loading="lazy" src="tr-neon.jpg" width="600" height="1200" alt="Neon gece"><img data-t="en" loading="lazy" src="en-neon.jpg" width="600" height="1200" alt="Neon night"></div><div class="ph"><img data-t="tr" loading="lazy" src="tr-light.jpg" width="600" height="1200" alt="Aydınlık"><img data-t="en" loading="lazy" src="en-light.jpg" width="600" height="1200" alt="Light"></div><div class="ph"><img data-t="tr" loading="lazy" src="tr-paper.jpg" width="600" height="1200" alt="Kitap"><img data-t="en" loading="lazy" src="en-paper.jpg" width="600" height="1200" alt="Paper"></div></div></div>
+<div class="r"><div><h2><span data-t="tr">Tahmin yok, mantık var</span><span data-t="en">Logic, not guessing</span></h2><p data-t="tr">Her bulmacanın tek çözümü var. Kolaydan Uzman seviyeye bölüm bölüm ilerle, yıldızları topla, her gün yeni günlük bulmacayı çöz.</p><p data-t="en">Every puzzle has one solution. Move from Easy to Expert level by level, collect stars and solve a new daily puzzle every day.</p></div>
+<div class="ph"><img data-t="tr" loading="lazy" src="tr-levels.jpg" width="600" height="1200" alt="Bölümler ekranı"><img data-t="en" loading="lazy" src="en-levels.jpg" width="600" height="1200" alt="Levels screen"></div></div></section>
+<section class="num"><dl class="w"><div><dt><span data-t="tr">zorluk</span><span data-t="en">difficulties</span></dt><dd>4</dd></div><div><dt><span data-t="tr">tahta teması</span><span data-t="en">board themes</span></dt><dd>3</dd></div><div><dt><span data-t="tr">dil</span><span data-t="en">languages</span></dt><dd>10</dd></div><div><dt><span data-t="tr">günlük bulmaca, her gün</span><span data-t="en">new puzzle every day</span></dt><dd>1</dd></div></dl></section>
+<section class="w sup" id="destek"><h2><span data-t="tr">Bir sorun mu var?</span><span data-t="en">Need help?</span></h2><p data-t="tr">Hata, öneri ya da gizlilikle ilgili sorular için bize yaz.</p><p data-t="en">Write to us about bugs, ideas or privacy questions.</p><a class="mail" href="mailto:yakargamesyalova@gmail.com">yakargamesyalova@gmail.com</a></section>
+</main>
+<footer><div class="w"><span>© 2026 YakarGamesYalova</span><a href="sudoku-radar-gizlilik.html"><span data-t="tr">Gizlilik politikası</span><span data-t="en">Privacy policy</span></a></div></footer>
+<script>{
+const $=i=>document.getElementById(i),H=document.documentElement;
+const P='530070000600195000098000060800060003400803001700020006060000280000419005000080079';
+const v=[...P].map(Number);let sel=0;
+const peer=(a,b)=>(a/9|0)===(b/9|0)||a%9===b%9||((a/27|0)===(b/27|0)&&(a%9/3|0)===(b%9/3|0));
+const ok=(c,d)=>!v[c]&&!v.some((x,j)=>x===d&&peer(c,j));
+$('g').innerHTML=v.map(x=>`<i>${x||''}</i>`).join('');
+$('k').innerHTML=[1,2,3,4,5,6,7,8,9].map(d=>`<button type="button" data-d="${d}">${d}</button>`).join('');
+const draw=()=>{let n=0;[...$('g').children].forEach((e,i)=>{const y=ok(i,sel);n+=y;e.className=y?'y':v[i]===sel?'s':''});
+for(const b of $('k').children)b.setAttribute('aria-pressed',+b.dataset.d===sel);
+$('n').textContent=H.dataset.l==='tr'?`${sel} rakamı ${n} hücreye girebilir`:`${sel} can go in ${n} cells`};
+$('k').onclick=e=>{const d=+e.target.dataset.d;if(d){sel=d;draw()}};
+const lang=l=>{H.dataset.l=H.lang=l;$('dil').textContent=l==='tr'?'EN':'TR';$('dil').ariaLabel=l==='tr'?'English':'Türkçe';draw()};
+$('dil').onclick=()=>{const l=H.dataset.l==='tr'?'en':'tr';lang(l);try{localStorage.dil=l}catch{}};
+sel=8;let s;try{s=localStorage.dil}catch{}lang(s==='tr'||s==='en'?s:(navigator.language||'tr').startsWith('tr')?'tr':'en');
+}</script></body></html>
